@@ -1,6 +1,13 @@
 name: Build Artifacts
 
-on: workflow_call
+on:
+  workflow_call:
+    inputs:
+      ref:
+        description: 'Git ref to check out (defaults to triggering ref)'
+        required: false
+        type: string
+        default: ''
 
 permissions:
   contents: read
@@ -13,6 +20,8 @@ jobs:
 
     steps:
     - uses: actions/checkout@v4
+      with:
+        ref: ${{ inputs.ref }}
     - uses: actions/setup-go@v5
       with:
         go-version: 'stable'
@@ -37,6 +46,11 @@ jobs:
 
     steps:
     - uses: actions/checkout@v4
+      with:
+        ref: ${{ inputs.ref }}
+
+    - name: Update package definition
+      run: sudo apt-get update
 
     - name: Install flatpak
       run: sudo apt-get install -y flatpak flatpak-builder
@@ -67,6 +81,8 @@ jobs:
 
     steps:
     - uses: actions/checkout@v4
+      with:
+        ref: ${{ inputs.ref }}
     - uses: nttld/setup-ndk@v1
       id: setup-ndk
       with:
@@ -94,6 +110,8 @@ jobs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
 
       - uses: actions/setup-go@v5
         with:
@@ -131,6 +149,8 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
       - uses: actions/setup-go@v5
         with:
           go-version: 'stable'
