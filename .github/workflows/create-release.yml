@@ -39,6 +39,8 @@ jobs:
   build-artifacts:
     needs: update-version
     uses: ./.github/workflows/build-artifacts.yml
+    with:
+      ref: main
     secrets: inherit
 
   create-tag-and-release:
@@ -64,5 +66,6 @@ jobs:
         uses: ncipollo/release-action@v1
         with:
           tag: v${{ needs.update-version.outputs.version }}
-          artifacts: "artifacts/Essentialist for Linux/essentialist-linux,artifacts/Essentialist for Linux (flatpak)/essentialist.flatpak,artifacts/Essentialist for Windows/essentialist.exe,artifacts/Essentialist for MacOS/Essentialist.dmg,artifacts/Essentialist for Android (APK)/Essentialist.apk"
+          artifacts: "artifacts/Essentialist for Linux (amd64)/essentialist-linux,artifacts/Essentialist for Linux (flatpak)/essentialist.flatpak,artifacts/Essentialist for Windows (x64)/essentialist.exe,artifacts/Essentialist for MacOS/Essentialist.dmg,artifacts/Essentialist for Android (APK)/Essentialist.apk"
+          artifactErrorsFailBuild: true
           allowUpdates: true

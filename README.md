@@ -6,11 +6,11 @@ Programs for [spaced repetition][1] using flashcards in [Markdown][2].
 - **Essentialist**: Application for desktops (Windows, MacOS and Linux) and mobile (Android)
 - **Flashdown**: Terminal user interface
 
-The space repetition algorithm is [FSRS][3].
+The spaced repetition algorithm is [FSRS][3].
 
 Key features:
 
-- **Privacy**: No network access, your data never leave your device.
+- **Privacy**: No network access, your data never leaves your device.
 - **Easy card creation**: Flash cards are plain text Markdown files.
 - **Cross-platform**: Runs on Linux, MacOS, Windows and android.
 
@@ -29,7 +29,7 @@ Each deck of cards is a plain text Markdown files with the extension `.md` (ex:
 Each card starts with a heading level 2 (line starting with `##`) defining the
 question. The answer is the content following (until the next heading level 2).
 
-You progress is stored in a hidden file `.<deck file>.db` (ex: `.sample.md.db`).
+Your progress is stored in a hidden file `.<deck file>.db` (ex: `.sample.md.db`).
 
 Example of a deck with 3 cards:
 
@@ -166,10 +166,10 @@ application.
 
 Flashdown is the terminal application.
 
-To install it, clone this repo and run:
+To install it with Go:
 
 ```shell
-go install ./cmd/flashdown
+go install github.com/essentialist-app/essentialist/cmd/flashdown@latest
 ```
 
 Usage:
@@ -195,7 +195,7 @@ go-licenses report ./... --template cmd/essentialist/licenses.tpl > cmd/essentia
 
 ### How to make a new version
 
-A new version can be created from the [Release workflow](https://github.com/essentialist-app/essentialist/actions/workflows/release.yml).
+A new version can be created from the [Create Release workflow](https://github.com/essentialist-app/essentialist/actions/workflows/create-release.yml).
 
 1. Go to the "Actions" tab in the GitHub repository.
 2. Select the "Create Release" workflow.
