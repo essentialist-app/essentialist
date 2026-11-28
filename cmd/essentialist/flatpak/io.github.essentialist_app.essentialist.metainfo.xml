@@ -92,9 +92,14 @@
   <content_rating type="oars-1.1"/>
 
   <releases>
-    <release version="0.4.0" date="2025-08-30">
+    <release version="0.4.0" date="2026-11-28">
       <description>
-        <p>Initial release.</p>
+        <ul>
+          <li>Switched spaced repetition scheduling to FSRS with a 1-4 scoring layout.</li>
+          <li>Added basic LaTeX math equation rendering support.</li>
+          <li>Updated keyboard shortcut help across all locales.</li>
+          <li>Updated Go and Fyne dependencies.</li>
+        </ul>
       </description>
       <url type="details">https://github.com/essentialist-app/essentialist/releases</url>
     </release>
