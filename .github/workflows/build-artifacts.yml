@@ -29,8 +29,8 @@ jobs:
     - name: Update package definition
       run: sudo apt-get update
 
-    - name: Install X11 headers
-      run: sudo apt-get install -y libgl1-mesa-dev xorg-dev
+    - name: Install X11 and Wayland headers
+      run: sudo apt-get install -y libgl1-mesa-dev xorg-dev libwayland-dev libxkbcommon-dev
 
     - name: Build essentialist
       run: go build -o ./essentialist-linux ./cmd/essentialist
