@@ -18,6 +18,7 @@ modules:
   - name: essentialist
     buildsystem: simple
     build-commands:
+      - mkdir -p vendor/codeberg.org/go-latex && cp -r third_party/codeberg.org/go-latex/latex vendor/codeberg.org/go-latex/latex
       - PATH=$PATH:$GOROOT/bin make install DESTDIR=/app PREFIX="" WAYLAND=true FLATPAK=true
     sources:
       - type: git
